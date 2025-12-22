@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPT Superman Supervisor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>GPT Superman Supervisor</h1>
+      <p class="subtitle">Multi-Provider LLM Orchestration</p>
+    </header>
+
+    <main>
+      <!-- Task Submission -->
+      <section class="card">
+        <h2>Neue Aufgabe</h2>
+        <form id="taskForm">
+          <div class="form-group">
+            <label for="prompt">Prompt</label>
+            <textarea id="prompt" rows="4" placeholder="Deine Aufgabe an die KI..." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="provider">Provider</label>
+              <select id="provider">
+                <option value="openai">OpenAI</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="openrouter">OpenRouter</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="model">Model</label>
+              <select id="model">
+                <option value="">Standard</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Task senden</button>
+        </form>
+      </section>
+
+      <!-- Stats -->
+      <section class="card">
+        <h2>Statistiken</h2>
+        <div id="stats" class="stats-grid">
+          <div class="stat">
+            <span class="stat-value" id="statTotal">-</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statPending">-</span>
+            <span class="stat-label">Pending</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statCompleted">-</span>
+            <span class="stat-label">Completed</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statFailed">-</span>
+            <span class="stat-label">Failed</span>
+          </div>
+        </div>
+        <button id="refreshStats" class="btn btn-secondary">Aktualisieren</button>
+      </section>
+
+      <!-- Task List -->
+      <section class="card">
+        <h2>Tasks</h2>
+        <div id="taskList" class="task-list">
+          <p class="empty">Keine Tasks vorhanden</p>
+        </div>
+      </section>
+
+      <!-- Result Display -->
+      <section class="card" id="resultSection" style="display: none;">
+        <h2>Ergebnis</h2>
+        <div id="resultContent" class="result-content"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>GPT Superman v1.0 | activi-dev</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
