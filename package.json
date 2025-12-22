@@ -1,5 +1,5 @@
 {
-  "name": "gpt-superman-v1",
+  "name": "claude-superman-v1",
   "version": "1.0.0",
   "description": "Zentrale Orchestrierung von LLM-Anfragen (Multi-Provider, Queue, Knowledge, Storage)",
   "main": "server/index.js",

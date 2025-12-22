@@ -8,7 +8,7 @@ const HOST = process.env.HOST || 'localhost';
 app.listen(PORT, HOST, () => {
   console.log(`
 ╔═══════════════════════════════════════════╗
-║     GPT Superman Supervisor v1.0          ║
+║   Claude Superman Supervisor v1.0         ║
 ║     Multi-Provider LLM Orchestration      ║
 ╠═══════════════════════════════════════════╣
 ║  Server:  http://${HOST}:${PORT}              ║
