@@ -6,21 +6,21 @@ class ProviderWrapper {
         models: ['gpt-4', 'gpt-4-turbo', 'gpt-3.5-turbo'],
         defaultModel: 'gpt-4-turbo',
         apiKeyEnv: 'OPENAI_API_KEY',
-        baseUrl: 'https://api.openai.com/v1'
+        baseUrl: process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1'
       },
       anthropic: {
         name: 'Anthropic',
         models: ['claude-3-opus-20240229', 'claude-3-sonnet-20240229', 'claude-3-haiku-20240307'],
         defaultModel: 'claude-3-sonnet-20240229',
         apiKeyEnv: 'ANTHROPIC_API_KEY',
-        baseUrl: 'https://api.anthropic.com/v1'
+        baseUrl: process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com/v1'
       },
       openrouter: {
         name: 'OpenRouter',
         models: ['openai/gpt-4-turbo', 'anthropic/claude-3-opus', 'google/gemini-pro'],
         defaultModel: 'openai/gpt-4-turbo',
         apiKeyEnv: 'OPENROUTER_API_KEY',
-        baseUrl: 'https://openrouter.ai/api/v1'
+        baseUrl: process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1'
       }
     };
   }
@@ -58,7 +58,7 @@ class ProviderWrapper {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${apiKey}`,
         ...(config.name === 'OpenRouter' && {
-          'HTTP-Referer': process.env.APP_URL || 'http://localhost:3000',
+          'HTTP-Referer': process.env.APP_URL || process.env.FRONTEND_URL || 'http://localhost:3000',
           'X-Title': 'GPT Superman Supervisor'
         })
       },
